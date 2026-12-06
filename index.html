@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maîtriser le Motion Design par l'IA de A à Z | Cours Complet par SAMVICdev</title>
+  <meta name="description" content="Formation complète et interactive pour débutants : créer des vidéos Motion Design avec l'IA, maîtriser les prompts de A à Z et payer ses abonnements au Togo via cartes virtuelles et Mobile Money. Par Kossi Victoire AZONOUTSOU (SAMVICdev)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070913;
+      --bg-soft: #0e1326;
+      --card: rgba(17, 24, 48, 0.78);
+      --card-solid: #111830;
+      --border: rgba(148, 163, 184, 0.16);
+      --primary: #6366f1;
+      --primary-light: #818cf8;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+    code, pre, .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Fond animé global */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.22), transparent 40%),
+        radial-gradient(circle at 86% 22%, rgba(6, 182, 212, 0.18), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 45%);
+      animation: meshMove 16s ease-in-out infinite alternate;
+    }
+    @keyframes meshMove {
+      0% { transform: scale(1) translateY(0); }
+      100% { transform: scale(1.06) translateY(-15px); }
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
+    }
+
+    /* Barre de progression de lecture */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--primary), var(--amber));
+      z-index: 1000;
+      transition: width 0.12s linear;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 9, 19, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: white !important;
+      font-weight: 600;
+      font-size: 0.86rem;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.25);
+    }
+
+    /* Conteneur principal */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    section { padding: 78px 0; }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: var(--primary-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 740px;
+      font-size: 1.03rem;
+      margin-bottom: 38px;
+    }
+
+    /* Boutons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.35);
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.09); }
+    .btn-sm { padding: 8px 14px; font-size: 0.82rem; border-radius: 9px; }
+
+    /* HERO */
+    .hero {
+      padding: 64px 0 80px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 42px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 10%, var(--cyan) 55%, var(--primary-light) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 26px;
+      max-width: 600px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+    .author-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px 10px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .author-pill img, .avatar-fallback {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--cyan);
+    }
+    .avatar-fallback {
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .author-pill small { display: block; color: var(--muted); font-size: 0.78rem; }
+
+    /* Scène animée Hero */
+    .hero-stage {
+      position: relative;
+      background: linear-gradient(160deg, rgba(17,24,48,0.95), rgba(10,14,28,0.95));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .stage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .stage-canvas-box {
+      position: relative;
+      height: 270px;
+      border-radius: 16px;
+      background: radial-gradient(circle at center, #172042 0%, #090d1c 100%);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .motion-orb {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(6,182,212,0.55), transparent 70%);
+      filter: blur(12px);
+      animation: orbit 6s ease-in-out infinite;
+    }
+    @keyframes orbit {
+      0%, 100% { transform: translate(-90px, -40px) scale(1); }
+      50% { transform: translate(90px, 40px) scale(1.25); }
+    }
+    .hero-demo-card {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      animation: floatCard 4s ease-in-out infinite;
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .demo-logo-ring {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      box-shadow: 0 0 32px rgba(6, 182, 212, 0.5);
+      animation: popScale 3.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    }
+    @keyframes popScale {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.12) rotate(4deg); }
+      70% { transform: scale(0.96) rotate(-3deg); }
+    }
+    .timeline-mini {
+      margin-top: 16px;
+      background: rgba(0,0,0,0.35);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+    .track {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .track:last-child { margin-bottom: 0; }
+    .track-label { width: 82px; flex-shrink: 0; }
+    .track-bar {
+      flex: 1;
+      height: 12px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+    .track-fill {
+      position: absolute;
+      height: 100%;
+      border-radius: 999px;
+      animation: slideBar 4s ease-in-out infinite;
+    }
+    @keyframes slideBar {
+      0% { left: 0%; width: 28%; }
+      50% { left: 32%; width: 58%; }
+      100% { left: 0%; width: 28%; }
+    }
+
+    /* Grilles & Cartes */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(99, 102, 241, 0.45);
+    }
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    /* MODULE 1: Comparaison Classique vs IA + Easing Visualizer */
+    .easing-demo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 28px;
+    }
+    .easing-track {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .easing-lane {
+      height: 34px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 999px;
+      position: relative;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .ball {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      position: absolute;
+      top: 4px;
+      left: 6px;
+    }
+    .ball.linear {
+      background: var(--rose);
+      animation: moveLinear 2.6s linear infinite alternate;
+    }
+    .ball.ease {
+      background: var(--emerald);
+      box-shadow: 0 0 14px rgba(16,185,129,0.7);
+      animation: moveLinear 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+    }
+    @keyframes moveLinear {
+      0% { left: 6px; }
+      100% { left: calc(100% - 32px); }
+    }
+
+    /* MODULE 2: Tutoriel Animé Interactif de A à Z */
+    .tutorial-shell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .tut-tabs {
+      display: flex;
+      overflow-x: auto;
+      background: rgba(0, 0, 0, 0.35);
+      border-bottom: 1px solid var(--border);
+    }
+    .tut-tab {
+      flex: 1;
+      min-width: 170px;
+      padding: 16px 14px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+      text-align: left;
+    }
+    .tut-tab span { display: block; font-size: 0.72rem; color: var(--cyan); margin-bottom: 2px; }
+    .tut-tab.active {
+      color: var(--text);
+      background: rgba(99, 102, 241, 0.12);
+      border-bottom-color: var(--cyan);
+    }
+    .tut-body {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      padding: 28px;
+      align-items: center;
+    }
+    .tut-visual {
+      background: #060914;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 18px;
+      min-height: 310px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .tut-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      border-top: 1px solid var(--border);
+      background: rgba(0,0,0,0.22);
+    }
+    .step-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .tut-checklist { list-style: none; margin-top: 14px; }
+    .tut-checklist li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 9px;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+    }
+    .tut-checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* MODULE 3: Générateur de Prompt & Bibliothèque */
+    .prompt-builder {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .field select, .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: #080c1a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .prompt-output {
+      background: #050811;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 14px;
+      padding: 18px;
+      position: relative;
+    }
+    .prompt-output pre {
+      white-space: pre-wrap;
+      color: #a5f3fc;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .prompt-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .prompt-box {
+      background: #060914;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #bae6fd;
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+
+    /* MODULE 4: Tableau des Outils IA */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+    th, td {
+      padding: 15px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    th {
+      background: rgba(99, 102, 241, 0.12);
+      color: var(--primary-light);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .tag-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .tag-free { background: rgba(16,185,129,0.16); color: var(--emerald); }
+    .tag-paid { background: rgba(245,158,11,0.16); color: var(--amber); }
+    .tag-pro { background: rgba(99,102,241,0.2); color: var(--primary-light); }
+
+    /* MODULE 5: Cartes Virtuelles Togo & Simulateur Visa 3D */
+    .togo-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(245, 158, 11, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 20px;
+      padding: 22px 26px;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .card-3d-wrap {
+      perspective: 1000px;
+      width: 100%;
+      max-width: 380px;
+      height: 230px;
+      margin: 0 auto 14px;
+      cursor: pointer;
+    }
+    .card-3d {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .card-3d.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .card-front {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #0e7490 100%);
+    }
+    .card-back {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      transform: rotateY(180deg);
+    }
+    .mag-strip { height: 42px; background: #020617; margin: 6px -22px; }
+    .cvv-strip {
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 8px 14px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+    .calc-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .calc-result {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 28px 0;
+    }
+    .flow-step {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
+      position: relative;
+    }
+    .flow-num {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber), var(--rose));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    /* MODULE 6: Signature Auteur SAMVICdev */
+    .author-card {
+      background: linear-gradient(145deg, rgba(17, 24, 48, 0.92), rgba(9, 14, 30, 0.95));
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 26px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .author-photo-wrap {
+      position: relative;
+      width: 210px;
+      height: 240px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 35px rgba(6, 182, 212, 0.25);
+    }
+    .author-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .author-photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1e1b4b, #0e7490);
+      font-family: 'Space Grotesk', sans-serif;
+      text-align: center;
+      padding: 14px;
+    }
+    .contact-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.86rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .chip:hover {
+      border-color: var(--cyan);
+      background: rgba(6, 182, 212, 0.12);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Toast de copie */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--emerald);
+      color: #032217;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 2000;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero, .tut-body, .easing-demo, .author-card { grid-template-columns: 1fr; }
+      .grid-3, .grid-4, .form-grid, .flow-steps { grid-template-columns: 1fr 1fr; }
+      .author-photo-wrap { margin: 0 auto; }
+    }
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+      .grid-2, .grid-3, .grid-4, .form-grid, .flow-steps { grid-template-columns: 1fr; }
+      section { padding: 54px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <div class="bg-mesh"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-badge">SV</span>
+        <span>SAMVICdev <span style="color:var(--cyan);font-weight:500;">Academy</span></span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#bases">1. Fondamentaux</a></li>
+          <li><a href="#tutoriel">2. Tutoriel Animé</a></li>
+          <li><a href="#prompts">3. Prompts A à Z</a></li>
+          <li><a href="#outils">4. Outils IA</a></li>
+          <li><a href="#togo-pay">5. Cartes Togo</a></li>
+          <li><a href="#auteur">Auteur</a></li>
+        </ul>
+      </nav>
+      <a href="#togo-pay" class="nav-cta">Payer depuis le Togo 🇹🇬</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="section-tag">🎓 Formation Complète Débutant • Édition 2026</span>
+        <h1>Maîtrisez le <span class="gradient-text">Motion Design par l'IA</span> de A à Z</h1>
+        <p>
+          Apprenez pas à pas comment transformer une simple idée en vidéo animée professionnelle grâce à l'Intelligence Artificielle — des <strong>principes d'animation</strong> aux <strong>prompts exacts</strong>, jusqu'au <strong>paiement de vos abonnements depuis le Togo</strong> avec Mobile Money.
+        </p>
+        <div class="hero-actions">
+          <a href="#tutoriel" class="btn btn-primary">▶ Lancer le Tutoriel Animé</a>
+          <a href="#prompts" class="btn btn-outline">⚡ Générateur de Prompts</a>
+        </div>
+        <div class="author-pill">
+          <img src="samvic-avatar.jpg" alt="Kossi Victoire AZONOUTSOU - SAMVICdev" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+          <div class="avatar-fallback" style="display:none;">SV</div>
+          <div>
+            <strong>Kossi Victoire AZONOUTSOU (SAMVICdev)</strong>
+            <small>Développeur Full-Stack • Designer UI/UX • Lomé, Togo</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scène interactive animée -->
+      <div class="hero-stage">
+        <div class="stage-topbar">
+          <div class="dots">
+            <span style="background:#ef4444"></span>
+            <span style="background:#f59e0b"></span>
+            <span style="background:#10b981"></span>
+          </div>
+          <span class="mono">SAMVIC_AI_MOTION_STUDIO.mp4 • 60 FPS</span>
+        </div>
+        <div class="stage-canvas-box">
+          <div class="motion-orb"></div>
+          <div class="hero-demo-card">
+            <div class="demo-logo-ring">AI</div>
+            <h3 style="font-size:1.25rem;">Prompt → Image → Mouvement</h3>
+            <p style="font-size:0.84rem;color:var(--cyan);margin-top:4px;">Overshoot + Easing + Sound Design</p>
+          </div>
+        </div>
+        <div class="timeline-mini">
+          <div class="track">
+            <span class="track-label">🎨 Styleframe</span>
+            <div class="track-bar"><div class="track-fill" style="background:linear-gradient(90deg,#6366f1,#818cf8);animation-delay:0s;"></div></div>
+          </div>
+          <div class="track">
+            <span class="track-label">🎬 Vidéo IA</span>
+            <div class="track-bar"><div class="track-fill" style="background:linear-gradient(90deg,#06b6d4,#22d3ee);animation-delay:0.4s;"></div></div>
+          </div>
+          <div class="track">
+            <span class="track-label">🔊 Voix + SFX</span>
+            <div class="track-bar"><div class="track-fill" style="background:linear-gradient(90deg,#10b981,#34d399);animation-delay:0.8s;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 1 : FONDAMENTAUX -->
+    <section id="bases">
+      <span class="section-tag">Module 01 • Pour Vrais Débutants</span>
+      <h2 class="section-title">C'est quoi le Motion Design et comment l'IA le révolutionne ?</h2>
+      <p class="section-sub">
+        Le <strong>Motion Design</strong> consiste à donner vie à des éléments graphiques (logos, textes, interfaces, illustrations) sur une ligne du temps (<em>timeline</em>). Avant, il fallait maîtriser des logiciels complexes pendant des mois. Aujourd'hui, vous combinez les <strong>règles de base du mouvement</strong> avec la puissance de l'IA.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>1. La Règle d'Or</h3>
+          <p style="color:var(--muted);font-size:0.93rem;">
+            Un bon mouvement n'est jamais là par hasard : il guide le regard du spectateur, hiérarchise l'information et renforce votre message (publicité, application mobile, logo).
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚙️</div>
+          <h3>2. Les 5 Propriétés Clés</h3>
+          <p style="color:var(--muted);font-size:0.93rem;">
+            Tout mouvement repose sur 5 paramètres : <strong>Point d'ancrage</strong>, <strong>Position (X, Y)</strong>, <strong>Échelle (Scale)</strong>, <strong>Rotation</strong> et <strong>Opacité</strong>. Vos prompts doivent décrire ces actions !
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3>3. L'Approche Hybride IA</h3>
+          <p style="color:var(--muted);font-size:0.93rem;">
+            Ne demandez pas tout d'un seul coup à l'IA : créez d'abord une belle image fixe (<em>Styleframe</em>), puis animez-la avec une IA vidéo, et ajoutez texte + son à la fin.
+          </p>
+        </div>
+      </div>
+
+      <!-- Visualiseur animé des courbes d'accélération (Easing) -->
+      <div class="card easing-demo">
+        <div>
+          <span class="step-badge">Démonstration Visuelle en Direct</span>
+          <h3 style="font-size:1.35rem;margin-bottom:10px;">Pourquoi vos prompts doivent mentionner le rythme (Easing) ?</h3>
+          <p style="color:var(--muted);font-size:0.94rem;margin-bottom:12px;">
+            Dans la réalité, aucun objet ne démarre ni ne s'arrête brutalement. Comparez ci-contre un mouvement <strong>linéaire (robotique)</strong> et un mouvement avec <strong>accélération / freinage fluide (Ease-Out)</strong>.
+          </p>
+          <p style="font-size:0.88rem;color:var(--cyan);">
+            💡 <strong>Astuce Prompt :</strong> Utilisez des mots comme <code>smooth ease-out motion</code>, <code>snappy bounce</code> ou <code>cinematic slow deceleration</code> dans vos prompts IA !
+          </p>
+        </div>
+        <div>
+          <div class="easing-track">
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+              <strong>❌ Interpolation Linéaire (Mouvement robotique)</strong>
+              <span style="color:var(--rose);">À éviter</span>
+            </div>
+            <div class="easing-lane"><div class="ball linear"></div></div>
+          </div>
+          <div class="easing-track" style="margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+              <strong>✅ Courbe Ease-Out (Mouvement fluide & pro)</strong>
+              <span style="color:var(--emerald);">Recommandé</span>
+            </div>
+            <div class="easing-lane"><div class="ball ease"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2 : TUTORIEL ANIMÉ INTERACTIF -->
+    <section id="tutoriel">
+      <span class="section-tag">Module 02 • Tutoriel Animé Interactif</span>
+      <h2 class="section-title">Pipeline Complet : Créer une vidéo Motion Design IA en 5 Étapes</h2>
+      <p class="section-sub">
+        Cliquez sur chaque étape ci-dessous pour voir l'animation explicative, les images de démonstration et la méthode exacte utilisée par les professionnels.
+      </p>
+
+      <div class="tutorial-shell">
+        <div class="tut-tabs" id="tut-tabs">
+          <button class="tut-tab active" data-step="0"><span>ÉTAPE 01</span>Script & Concept</button>
+          <button class="tut-tab" data-step="1"><span>ÉTAPE 02</span>Image / Styleframe</button>
+          <button class="tut-tab" data-step="2"><span>ÉTAPE 03</span>Animation Vidéo IA</button>
+          <button class="tut-tab" data-step="3"><span>ÉTAPE 04</span>Voix Off & SFX</button>
+          <button class="tut-tab" data-step="4"><span>ÉTAPE 05</span>Montage & Export</button>
+        </div>
+
+        <div class="tut-body">
+          <div id="tut-text-area"></div>
+          <div class="tut-visual" id="tut-visual-area"></div>
+        </div>
+
+        <div class="tut-controls">
+          <button class="btn btn-outline btn-sm" id="prev-step">← Étape précédente</button>
+          <span id="step-counter" class="mono" style="font-size:0.85rem;color:var(--muted);">Étape 1 / 5</span>
+          <button class="btn btn-primary btn-sm" id="next-step">Étape suivante →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3 : PROMPTS DE A À Z -->
+    <section id="prompts">
+      <span class="section-tag">Module 03 • Maîtriser les Prompts de A à Z</span>
+      <h2 class="section-title">La Formule Universelle du Prompt Motion Design + Générateur</h2>
+      <p class="section-sub">
+        Les IA vidéo comprennent beaucoup mieux l'<strong>anglais</strong>. Pas besoin d'être bilingue : suivez notre formule en 6 blocs ou utilisez le générateur automatique ci-dessous !
+      </p>
+
+      <!-- Schéma des 6 blocs -->
+      <div class="card" style="margin-bottom:26px;">
+        <h3 style="margin-bottom:14px;">🧩 L'anatomie d'un Prompt Parfait (6 Blocs)</h3>
+        <div class="grid-3" style="gap:12px;">
+          <div style="padding:12px;border-radius:12px;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.3);">
+            <strong style="color:var(--primary-light);">1. Sujet & Format</strong>
+            <p style="font-size:0.84rem;color:var(--muted);">Ex: 3D glossy smartphone, minimalist brand logo, flat vector character</p>
+          </div>
+          <div style="padding:12px;border-radius:12px;background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.3);">
+            <strong style="color:var(--cyan);">2. Action / Mouvement</strong>
+            <p style="font-size:0.84rem;color:var(--muted);">Ex: smoothly floats up, unfolds from geometric shapes, pops into frame</p>
+          </div>
+          <div style="padding:12px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);">
+            <strong style="color:var(--emerald);">3. Mouvement Caméra</strong>
+            <p style="font-size:0.84rem;color:var(--muted);">Ex: slow orbital pan, dolly zoom in, static locked camera</p>
+          </div>
+          <div style="padding:12px;border-radius:12px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);">
+            <strong style="color:var(--amber);">4. Style & Éclairage</strong>
+            <p style="font-size:0.84rem;color:var(--muted);">Ex: studio rim lighting, Apple-style clean aesthetic, neon cyberpunk</p>
+          </div>
+          <div style="padding:12px;border-radius:12px;background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.3);">
+            <strong style="color:var(--rose);">5. Courbe & Rythme</strong>
+            <p style="font-size:0.84rem;color:var(--muted);">Ex: snappy ease-out animation, subtle motion blur, 60fps fluidity</p>
+          </div>
+          <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid var(--border);">
+            <strong>6. Contraintes</strong>
+            <p style="font-size:0.84rem;color:var(--muted);">Ex: clean solid background, no distorted text, crisp edges, 4K</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Générateur Interactif -->
+      <div class="prompt-builder">
+        <h3 style="margin-bottom:6px;">⚡ Générateur de Prompt Motion Design (Spécial Débutant)</h3>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:18px;">Choisissez vos options en français, votre prompt optimisé en anglais se construit instantanément :</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>Type de Projet</label>
+            <select id="pb-type">
+              <option value="Logo Reveal 3D">Animation de Logo (Logo Reveal)</option>
+              <option value="Pub Application Mobile">Publicité Application Mobile</option>
+              <option value="Vidéo Explicative 2D">Vidéo Explicative 2D (Explainer)</option>
+              <option value="Présentation Produit E-commerce">Présentation Produit E-commerce</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Sujet Principal</label>
+            <input type="text" id="pb-subject" value="sleek modern fintech smartphone app icon" placeholder="Ex: coffee cup, sneaker, fintech logo..." />
+          </div>
+          <div class="field">
+            <label>Style Visuel</label>
+            <select id="pb-style">
+              <option value="clean 3D isometric motion graphics, Apple commercial aesthetic">3D Épuré (Style Apple / Stripe)</option>
+              <option value="vibrant flat 2D vector illustration, crisp geometric shapes">2D Vectoriel Moderne (Flat Design)</option>
+              <option value="futuristic dark glassmorphism with glowing cyan and indigo accents">Dark Glassmorphism & Néon</option>
+              <option value="luxury studio product photography with soft golden reflections">Studio Luxe & Réaliste</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Mouvement de l'Objet</label>
+            <select id="pb-motion">
+              <option value="pops in with dynamic scale overshoot and settles smoothly">Apparition "Pop" avec rebond fluide</option>
+              <option value="assembles dynamically from floating geometric pieces">Assemblage dynamique de formes</option>
+              <option value="levitates gently with smooth rotational tilt">Lévitation douce et rotation 3D</option>
+              <option value="slides cleanly from the bottom with silky deceleration">Glissement vertical avec freinage doux</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Mouvement de Caméra</label>
+            <select id="pb-camera">
+              <option value="slow smooth dolly zoom-in">Zoom avant lent et fluide (Dolly-in)</option>
+              <option value="subtle 15-degree orbital camera pan">Rotation orbitale subtile (Orbite)</option>
+              <option value="locked static tripod camera for crisp UI readability">Caméra fixe (Idéal pour UI & Logos)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Outil Cible</label>
+            <select id="pb-tool">
+              <option value="Runway Gen-4 / Kling 3.0">Runway / Kling AI (Vidéo IA)</option>
+              <option value="Google Veo 3.1 / Luma">Google Veo / Luma Dream Machine</option>
+              <option value="MotionVid / Hera">Hera / MotionVid (Motion Graphique)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="prompt-output">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="mono" style="font-size:0.78rem;color:var(--cyan);">PROMPT GÉNÉRÉ PRÊT À COLLER :</span>
+            <button class="btn btn-primary btn-sm" id="copy-generated">📋 Copier le Prompt</button>
+          </div>
+          <pre id="generated-prompt-text"></pre>
+        </div>
+      </div>
+
+      <!-- Bibliothèque de 4 cas concrets -->
+      <h3 style="margin-bottom:16px;">📚 4 Exemples de Prompts Prêts à l'Emploi (Cas Réels)</h3>
+      <div class="grid-2">
+        <div class="prompt-card">
+          <div>
+            <span class="tag-pill tag-pro">Cas 1 • Logo Reveal</span>
+            <h4 style="margin-top:8px;">Révélation de Logo Tech / Startup</h4>
+            <p style="color:var(--muted);font-size:0.86rem;">À utiliser en Image-to-Video après avoir importé votre logo PNG sur fond uni.</p>
+            <div class="prompt-box" id="p1">Clean 3D motion graphics logo reveal. The central geometric emblem scales up from 0% to 110% with a snappy overshoot bounce and settles into place, surrounded by subtle glowing cyan light particles. Locked static camera, dark navy studio background, silky smooth 60fps easing, crisp vector edges, no text distortion.</div>
+          </div>
+          <button class="btn btn-outline btn-sm copy-btn" data-target="p1">📋 Copier ce prompt</button>
+        </div>
+
+        <div class="prompt-card">
+          <div>
+            <span class="tag-pill tag-free">Cas 2 • Application Mobile (9:16)</span>
+            <h4 style="margin-top:8px;">Démo d'App de Paiement Mobile</h4>
+            <p style="color:var(--muted);font-size:0.86rem;">Parfait pour promouvoir une app fintech ou e-commerce sur TikTok / Reels.</p>
+            <div class="prompt-box" id="p2">Vertical 9:16 commercial motion design. A minimalist matte-black smartphone rises smoothly from the bottom of the frame with soft studio rim lighting. Glowing emerald notification cards pop out gently above the screen with ease-out deceleration. Clean gradient background, ultra-smooth motion blur, modern SaaS ad aesthetic.</div>
+          </div>
+          <button class="btn btn-outline btn-sm copy-btn" data-target="p2">📋 Copier ce prompt</button>
+        </div>
+
+        <div class="prompt-card">
+          <div>
+            <span class="tag-pill tag-paid">Cas 3 • Explainer 2D</span>
+            <h4 style="margin-top:8px;">Vidéo Explicative Flat Design</h4>
+            <p style="color:var(--muted);font-size:0.86rem;">Pour expliquer un service ou un cours en ligne avec des icônes animées.</p>
+            <div class="prompt-box" id="p3">2D flat vector explainer animation, Kurzgesagt and Behance inspired style. Colorful geometric icons—a lightbulb, a rocket, and a laptop—orbit and connect via animated dotted lines. Smooth staggered timing, bright indigo and coral palette on off-white background, clean crisp shapes, seamless loop.</div>
+          </div>
+          <button class="btn btn-outline btn-sm copy-btn" data-target="p3">📋 Copier ce prompt</button>
+        </div>
+
+        <div class="prompt-card">
+          <div>
+            <span class="tag-pill tag-pro">Cas 4 • Produit E-Commerce</span>
+            <h4 style="margin-top:8px;">Mise en Scène Produit Cinématique</h4>
+            <p style="color:var(--muted);font-size:0.86rem;">Importez la vraie photo de votre produit dans Kling ou Runway pour éviter qu'il ne soit déformé.</p>
+            <div class="prompt-box" id="p4">High-end commercial product motion shot. Keep the central product sharp and unchanged while golden sunlight rays sweep gently across the background and subtle mist drifts behind it. Slow cinematic push-in camera movement, shallow depth of field, 4K commercial look, smooth 24fps motion.</div>
+          </div>
+          <button class="btn btn-outline btn-sm copy-btn" data-target="p4">📋 Copier ce prompt</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4 : PANORAMA DES OUTILS IA -->
+    <section id="outils">
+      <span class="section-tag">Module 04 • Boîte à Outils 2026</span>
+      <h2 class="section-title">Quelles Intelligences Artificielles choisir selon votre besoin ?</h2>
+      <p class="section-sub">
+        Toutes les IA ne font pas la même chose. Voici la sélection des meilleurs outils en 2026, classés par rôle, avec leurs tarifs réels et leur équivalent approximatif en FCFA.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Outil IA</th>
+              <th>Rôle dans le Motion Design</th>
+              <th>Points Forts</th>
+              <th>Tarif Mensuel Indicatif</th>
+              <th>Niveau</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Kling AI (Kling 3.0)</strong></td>
+              <td>Image-to-Video & Text-to-Video</td>
+              <td>Mouvements ultra fluides, excellente physique, crédits gratuits chaque jour pour tester.</td>
+              <td><span class="tag-pill tag-free">Gratuit limité</span> / ~8–10 $ (~6 000 FCFA)</td>
+              <td>Débutant ⭐</td>
+            </tr>
+            <tr>
+              <td><strong>Runway (Gen-4 / Gen-4.5)</strong></td>
+              <td>Vidéo IA Pro & Contrôle Caméra</td>
+              <td>Motion Brush (animer une zone précise), contrôle caméra précis, qualité cinéma.</td>
+              <td><span class="tag-pill tag-paid">15 $ à 35 $</span> (~9 500–22 000 FCFA)</td>
+              <td>Intermédiaire</td>
+            </tr>
+            <tr>
+              <td><strong>Google Veo 3.1 / AI Studio</strong></td>
+              <td>Vidéo IA + Audio Natif</td>
+              <td>Génère la vidéo et les bruitages synchronisés directement, rendu très réaliste.</td>
+              <td><span class="tag-pill tag-free">Essai AI Studio</span> / Facturation usage</td>
+              <td>Débutant</td>
+            </tr>
+            <tr>
+              <td><strong>Midjourney / Ideogram / Flux</strong></td>
+              <td>Création du Styleframe (Image)</td>
+              <td>Ideogram excelle pour écrire du texte exact dans l'image avant de l'animer !</td>
+              <td><span class="tag-pill tag-free">Gratuit (Ideogram)</span> / 10–30 $</td>
+              <td>Débutant ⭐</td>
+            </tr>
+            <tr>
+              <td><strong>Jitter / MotionVid / Canva</strong></td>
+              <td>Motion 2D, UI & Typographie</td>
+              <td>Idéal pour textes animés, logos et pubs sans déformation des lettres.</td>
+              <td><span class="tag-pill tag-free">Freemium</span> / 15–29 $</td>
+              <td>Débutant ⭐</td>
+            </tr>
+            <tr>
+              <td><strong>ElevenLabs & Suno AI</strong></td>
+              <td>Voix Off, SFX & Musique</td>
+              <td>Voix française naturelle + bruitages (<em>whoosh, pop</em>) + musique sur mesure.</td>
+              <td><span class="tag-pill tag-free">Gratuit (10k mots)</span> / 5–10 $</td>
+              <td>Débutant ⭐</td>
+            </tr>
+            <tr>
+              <td><strong>CapCut / After Effects</strong></td>
+              <td>Assemblage Final & Finition</td>
+              <td>Superposer les séquences IA, ajouter sous-titres dynamiques et exporter en 1080p MP4.</td>
+              <td><span class="tag-pill tag-free">CapCut Gratuit</span> / Adobe ~23–60 $</td>
+              <td>Tout niveau</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE 5 : CARTES VIRTUELLES & PRÉPAYÉES AU TOGO -->
+    <section id="togo-pay">
+      <span class="section-tag">Module 05 • Spécial Togo 🇹🇬</span>
+      <h2 class="section-title">Payer vos Abonnements IA depuis le Togo avec Mobile Money</h2>
+      <p class="section-sub">
+        Les plateformes internationales (Runway, Kling, Midjourney, ElevenLabs, OpenAI) demandent une <strong>carte Visa ou Mastercard internationale</strong> facturée en dollars ($). Voici exactement comment contourner ce blocage légalement depuis Lomé ou partout au Togo, grâce à <strong>Mixx by Yas (ex T-Money)</strong> et <strong>Flooz (Moov Money)</strong>.
+      </p>
+
+      <div class="togo-banner">
+        <div>
+          <h3 style="color:var(--emerald);margin-bottom:4px;">💡 Pourquoi votre Mobile Money ne passe pas directement ?</h3>
+          <p style="font-size:0.93rem;color:#d1fae5;max-width:740px;">
+            Les sites américains et européens utilisent Stripe ou Paddle qui n'acceptent que les réseaux Visa/Mastercard. La solution consiste à utiliser une <strong>carte virtuelle (ou prépayée)</strong> qui sert de pont : vous la rechargez en FCFA via <strong>Mixx by Yas (*145#)</strong> ou <strong>Flooz (*155#)</strong>, et elle vous donne un numéro Visa/Mastercard utilisable partout dans le monde !
+          </p>
+        </div>
+        <span class="tag-pill tag-free" style="font-size:0.85rem;padding:8px 14px;">100% Sans Compte Bancaire Classique</span>
+      </div>
+
+      <!-- 2 Catégories de solutions au Togo -->
+      <div class="grid-2" style="margin-bottom:32px;">
+        <div class="card">
+          <span class="tag-pill tag-pro">Option A • 100% Mobile & Rapide</span>
+          <h3 style="margin:10px 0 12px;">Applications de Cartes Virtuelles au Togo</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-bottom:14px;">
+            Création en 5 à 15 minutes depuis votre smartphone avec une pièce d'identité (CNI, Passeport ou Carte d'électeur pour le KYC) et recharge instantanée par Mobile Money :
+          </p>
+          <ul class="tut-checklist">
+            <li><strong>BecciPay :</strong> Carte virtuelle Visa/Mastercard dédiée au Togo, rechargeable directement via <strong>Moov Money (Flooz)</strong> et <strong>Mixx by Yas (T-Money)</strong>.</li>
+            <li><strong>KeeCash :</strong> Génère une carte virtuelle Visa/Mastercard rechargeable par Mobile Money (et crypto USDT) pour payer vos SaaS IA.</li>
+            <li><strong>LeGombo :</strong> Solution togolaise pratique permettant de transférer entre Flooz et Mixx by Yas et d'obtenir une carte virtuelle Visa/Mastercard.</li>
+            <li><strong>Fyatu :</strong> Carte virtuelle Visa/Mastercard en USD ou EUR, compatible avec les abonnements internationaux et Apple Pay / Google Pay.</li>
+            <li><strong>Mixx by Yas × Mastercard :</strong> Déploiement des cartes virtuelles intégrées directement à l'écosystème Yas au Togo.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag-pill tag-paid">Option B • Banques & Prépayées Locales (Ultra Fiables)</span>
+          <h3 style="margin:10px 0 12px;">Cartes Prépayées Physiques + En Ligne au Togo</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-bottom:14px;">
+            Si vous voulez zéro rejet sur des plateformes strictes (comme Adobe, OpenAI ou Runway), prenez une carte Visa prépayée physique en agence (sans besoin d'ouvrir un compte courant) :
+          </p>
+          <ul class="tut-checklist">
+            <li><strong>UBA Africard (UBA Togo) :</strong> La référence des créateurs digitaux et freelances en Afrique de l'Ouest. Fonctionne en USD/FCFA sur pratiquement 100% des IA.</li>
+            <li><strong>Ecobank CashXpress (Ecobank Togo) :</strong> Carte Visa prépayée internationale rechargeable en agence ou via l'application Ecobank Mobile / Xpress.</li>
+            <li><strong>Solimi (Carte Gnim / Solimi) :</strong> Carte Visa prépayée au Togo conçue pour être rechargée par Mobile Money (même par USSD sans internet).</li>
+          </ul>
+          <p style="margin-top:12px;font-size:0.86rem;color:var(--amber);">
+            ⚠️ <strong>Conseil Pro SAMVICdev :</strong> Les cartes virtuelles en USD (type Fyatu / KeeCash / UBA Africard) ont moins de frais de rejet sur les sites américains.
+          </p>
+        </div>
+      </div>
+
+      <!-- Flux visuel en 5 étapes -->
+      <h3 style="margin-bottom:8px;">🔄 Comment recharger et payer votre IA étape par étape :</h3>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <strong>Approvisionner</strong>
+          <p style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Déposez du cash sur votre compte Mixx by Yas (*145#) ou Flooz (*155#).</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <strong>Créer / Vérifier</strong>
+          <p style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Créez votre compte sur BecciPay, KeeCash, Fyatu ou Solimi et validez votre identité (KYC).</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <strong>Recharger la Carte</strong>
+          <p style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Convertissez vos FCFA en USD sur la carte virtuelle (ajoutez +10% pour les frais).</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <strong>Copier les Infos</strong>
+          <p style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Relevez les 16 chiffres, la date d'expiration, le CVV et l'adresse de facturation.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">5</div>
+          <strong>Payer l'IA</strong>
+          <p style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Collez sur Kling, Runway ou ElevenLabs et validez le code 3D Secure.</p>
+        </div>
+      </div>
+
+      <!-- Maquette Interactive Carte Visa + Calculateur FCFA -> USD -->
+      <div class="grid-2" style="align-items:start;margin-top:26px;">
+        <div class="card" style="text-align:center;">
+          <h3 style="margin-bottom:6px;">💳 Anatomie d'une Carte Virtuelle (Cliquez pour retourner)</h3>
+          <p style="font-size:0.85rem;color:var(--muted);margin-bottom:18px;">Apprenez à repérer les 4 informations demandées par les sites d'IA :</p>
+
+          <div class="card-3d-wrap" id="visa-card-wrap" title="Cliquez pour voir le verso (CVV)">
+            <div class="card-3d" id="visa-card">
+              <div class="card-face card-front">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="mono" style="font-size:0.8rem;color:var(--cyan);">VIRTUAL PREPAID USD</span>
+                  <strong style="font-size:1.2rem;font-style:italic;">VISA</strong>
+                </div>
+                <div style="text-align:left;margin:14px 0;">
+                  <div style="font-size:0.72rem;color:#cbd5e1;">Numéro de carte (16 chiffres)</div>
+                  <div class="mono" style="font-size:1.15rem;letter-spacing:2px;margin-top:4px;">4242 •••• •••• 8845</div>
+                </div>
+                <div style="display:flex;justify-content:space-between;text-align:left;font-size:0.82rem;">
+                  <div>
+                    <small style="color:#cbd5e1;display:block;font-size:0.7rem;">TITULAIRE</small>
+                    <strong>KOSSI V. AZONOUTSOU</strong>
+                  </div>
+                  <div>
+                    <small style="color:#cbd5e1;display:block;font-size:0.7rem;">EXPIRE FIN</small>
+                    <strong class="mono">09/29</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="card-face card-back">
+                <div style="font-size:0.75rem;color:var(--muted);text-align:left;">NE JAMAIS PARTAGER CES DONNÉES</div>
+                <div class="mag-strip"></div>
+                <div class="cvv-strip">
+                  <span style="font-size:0.78rem;color:#475569;">CODE DE SÉCURITÉ (CVV / CVC)</span>
+                  <span style="color:#dc2626;font-size:1.1rem;">739</span>
+                </div>
+                <div style="text-align:left;font-size:0.78rem;color:#cbd5e1;">
+                  <strong>Adresse de facturation (Billing Address) :</strong><br />
+                  Lomé, Togo (ou l'adresse US fournie dans l'appli de votre carte virtuelle).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-outline btn-sm" id="flip-card-btn">🔄 Retourner la carte (Recto / Verso)</button>
+        </div>
+
+        <!-- Calculateur FCFA -->
+        <div class="calc-box">
+          <h3 style="margin-bottom:6px;">🧮 Calculateur Mobile Money (FCFA → USD)</h3>
+          <p style="font-size:0.88rem;color:var(--muted);margin-bottom:16px;">
+            Évitez l'erreur <em>"Insufficient Funds"</em> ! Calculez combien prévoir sur votre Flooz ou Mixx by Yas (taux de change + marge de sécurité 10% pour frais de carte et conversion).
+          </p>
+
+          <div class="field" style="margin-bottom:14px;">
+            <label>Choisir un abonnement IA ou saisir un montant en Dollars ($)</label>
+            <select id="preset-sub" style="margin-bottom:10px;">
+              <option value="10">Kling AI Standard (~10 $ / mois)</option>
+              <option value="15">Runway Standard (~15 $ / mois)</option>
+              <option value="5">ElevenLabs Starter (~5 $ / mois)</option>
+              <option value="20">ChatGPT Plus / Midjourney (~20 $ / mois)</option>
+              <option value="30">Pack Créateur Multi-IA (~30 $ / mois)</option>
+            </select>
+            <input type="number" id="usd-input" value="10" min="1" max="500" />
+          </div>
+
+          <div class="calc-result">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.9rem;">
+              <span>Montant exact de l'abonnement :</span>
+              <strong id="res-exact" class="mono">6 150 FCFA</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.9rem;">
+              <span>Marge sécurité frais (change + carte ~10%) :</span>
+              <strong id="res-fee" class="mono">+ 615 FCFA</strong>
+            </div>
+            <hr style="border:none;border-top:1px solid rgba(16,185,129,0.3);margin:10px 0;" />
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-weight:700;">Total conseillé sur Mobile Money :</span>
+              <strong id="res-total" style="font-size:1.3rem;color:var(--emerald);" class="mono">6 765 FCFA</strong>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;font-size:0.83rem;color:var(--muted);">
+            🛡️ <strong>Sécurité :</strong> Une fois l'abonnement payé, utilisez le bouton <em>"Geler la carte" (Freeze)</em> dans votre appli si vous ne souhaitez pas de renouvellement automatique le mois suivant.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 6 : SIGNATURE AUTEUR SAMVICdev -->
+    <section id="auteur">
+      <span class="section-tag">Module 06 • Auteur & Formateur Officiel</span>
+      <div class="author-card">
+        <div class="author-photo-wrap">
+          <img src="samvic-avatar.jpg" alt="Kossi Victoire AZONOUTSOU - SAMVICdev" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="author-photo-fallback">
+            <div style="font-size:2.4rem;font-weight:800;color:var(--cyan);">SAMVIC</div>
+            <div style="font-size:0.82rem;color:#cbd5e1;margin-top:6px;">Placez votre photo sous le nom <code>samvic-avatar.jpg</code> dans ce dossier</div>
+          </div>
+        </div>
+        <div>
+          <span class="tag-pill tag-free" style="margin-bottom:10px;">DOCUMENT & SITE SIGNÉS PAR L'AUTEUR</span>
+          <h2 style="font-size:1.85rem;margin-bottom:4px;">Kossi Victoire AZONOUTSOU <span style="color:var(--cyan);">(SAMUEL)</span></h2>
+          <p style="color:var(--primary-light);font-weight:600;margin-bottom:12px;">
+            Alias : SAMVICdev • Développeur Full-Stack Web & Mobile | Designer UI/UX & Créateur Digital • Lomé, Togo
+          </p>
+          <p style="color:var(--muted);font-size:0.95rem;">
+            Passionné par l'innovation numérique et la transmission du savoir en Afrique francophone. Compétences clés : HTML5, CSS3, JavaScript, React, Next.js, Laravel, PHP, Python, Flutter, SQL, UI/UX Design (Figma, Canva, Google Tools) et Motion Design assisté par Intelligence Artificielle.
+          </p>
+
+          <div class="contact-chips">
+            <a href="https://wa.me/22897906711" target="_blank" class="chip">📱 WhatsApp : +228 97 90 67 11</a>
+            <a href="mailto:samuelazovic@gmail.com" class="chip">✉️ samuelazovic@gmail.com</a>
+            <a href="https://github.com/SAMVICdev" target="_blank" class="chip">💻 GitHub : SAMVICdev</a>
+            <a href="https://www.tiktok.com/@samvicdev" target="_blank" class="chip">🎵 TikTok : SAMVICdev / Sam Vic Dev</a>
+            <span class="chip">💼 LinkedIn : Kossi Victoire AZONOUTSOU</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 <strong>Kossi Victoire AZONOUTSOU (SAMVICdev)</strong> — Cours Complet Motion Design & IA • Lomé, Togo.<br />
+      <small>Conçu pour faciliter l'apprentissage pratique des créateurs digitaux débutants.</small>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">✅ Copié dans le presse-papiers !</div>
+
+  <script>
+    // 1. Barre de progression de lecture
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = (window.scrollY / docHeight) * 100;
+      document.getElementById('reading-progress').style.width = scrolled + '%';
+    });
+
+    // 2. Données du Tutoriel Animé Interactif (Module 2)
+    const tutorialSteps = [
+      {
+        badge: "Étape 01 • Préparation & Script",
+        title: "Rédiger le Script & Découper les Scènes",
+        desc: "Ne commencez jamais à générer des vidéos au hasard ! Demandez d'abord à ChatGPT ou Gemini de découper votre idée en scènes de 4 à 5 secondes.",
+        points: [
+          "Durée idéale pour débuter : 15 à 30 secondes (3 à 6 scènes).",
+          "Environ 130 à 150 mots par minute pour la voix off.",
+          "Définissez votre format dès le début : 16:9 (YouTube) ou 9:16 (TikTok / Reels)."
+        ],
+        visual: `
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--cyan);">
+            <span>📝 STORYBOARD IA</span><span class="mono">SCENE_01 → SCENE_03</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:auto 0;">
+            <div style="background:#111830;border:1px solid #6366f1;border-radius:12px;padding:12px;text-align:center;animation:floatCard 3s infinite;">
+              <div style="font-size:1.5rem;">💡</div>
+              <strong style="font-size:0.78rem;">0s - 4s</strong>
+              <p style="font-size:0.7rem;color:#94a3b8;">Accroche Logo</p>
+            </div>
+            <div style="background:#111830;border:1px solid #06b6d4;border-radius:12px;padding:12px;text-align:center;animation:floatCard 3s 0.4s infinite;">
+              <div style="font-size:1.5rem;">📱</div>
+              <strong style="font-size:0.78rem;">4s - 10s</strong>
+              <p style="font-size:0.7rem;color:#94a3b8;">Démo Produit</p>
+            </div>
+            <div style="background:#111830;border:1px solid #10b981;border-radius:12px;padding:12px;text-align:center;animation:floatCard 3s 0.8s infinite;">
+              <div style="font-size:1.5rem;">🚀</div>
+              <strong style="font-size:0.78rem;">10s - 15s</strong>
+              <p style="font-size:0.7rem;color:#94a3b8;">Appel à l'action</p>
+            </div>
+          </div>
+          <div style="font-size:0.76rem;color:#94a3b8;text-align:center;">Astuce : Une scène = Une idée visuelle claire</div>
+        `
+      },
+      {
+        badge: "Étape 02 • Création Visuelle (Image de base)",
+        title: "Générer le Styleframe Haute Définition",
+        desc: "Au lieu d'utiliser uniquement du texte-vers-vidéo (qui déforme parfois les logos), générez d'abord une image fixe parfaite avec Ideogram, Midjourney ou Canva.",
+        points: [
+          "Utilisez Ideogram ou Flux si vous avez du texte dans l'image.",
+          "Validez vos couleurs de marque, votre typographie et votre éclairage.",
+          "Exportez l'image en haute résolution (PNG ou JPG net)."
+        ],
+        visual: `
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--cyan);">
+            <span>🎨 STYLEFRAME HD</span><span class="mono">1080x1920 PX</span>
+          </div>
+          <div style="margin:auto;width:180px;height:180px;border-radius:20px;background:linear-gradient(135deg,#312e81,#0891b2);display:grid;place-items:center;border:2px solid #22d3ee;box-shadow:0 0 35px rgba(6,182,212,0.35);position:relative;">
+            <svg width="90" height="90" viewBox="0 0 100 100">
+              <rect x="20" y="15" width="60" height="70" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/>
+              <circle cx="50" cy="48" r="14" fill="#10b981"/>
+              <path d="M44 48 L48 53 L57 43" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span style="position:absolute;bottom:10px;font-size:0.72rem;background:rgba(0,0,0,0.65);padding:3px 8px;border-radius:6px;">Image prête à animer ✓</span>
+          </div>
+          <div style="font-size:0.76rem;color:#94a3b8;text-align:center;">Base fixe propre = Vidéo IA 3x plus professionnelle</div>
+        `
+      },
+      {
+        badge: "Étape 03 • Animation par Intelligence Artificielle",
+        title: "Animer l'image (Image-to-Video) sur Kling / Runway",
+        desc: "Importez votre Styleframe dans Kling AI, Runway ou Google Veo. Décrivez uniquement le mouvement désiré et le mouvement de caméra.",
+        points: [
+          "Mode recommandé : Image-to-Video (plus précis que Text-to-Video).",
+          "Précisez le mouvement de l'objet (float, rotate, scale) et de la caméra (zoom in).",
+          "Générez des clips de 5 secondes pour garder un contrôle total."
+        ],
+        visual: `
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--emerald);">
+            <span>🎬 RENDU IMAGE-TO-VIDEO</span><span class="mono">ACTIVE MOTION</span>
+          </div>
+          <div style="margin:auto;text-align:center;">
+            <div style="display:inline-flex;align-items:center;gap:14px;">
+              <div style="width:72px;height:72px;border-radius:14px;background:#1e293b;border:1px solid #64748b;display:grid;place-items:center;font-size:0.75rem;">🖼️ Fixe</div>
+              <div style="font-size:1.4rem;color:var(--cyan);animation:orbit 2s infinite;">➜</div>
+              <div style="width:92px;height:92px;border-radius:18px;background:linear-gradient(135deg,#6366f1,#06b6d4);display:grid;place-items:center;box-shadow:0 0 30px rgba(99,102,241,0.6);animation:popScale 2.4s infinite;">
+                <span style="font-weight:800;">🎥 60 FPS</span>
+              </div>
+            </div>
+            <p style="font-size:0.76rem;color:#a5f3fc;margin-top:14px;" class="mono">"Smooth dolly zoom-in + glowing particles"</p>
+          </div>
+          <div style="font-size:0.76rem;color:#94a3b8;text-align:center;">Téléchargez votre clip généré en MP4 HD</div>
+        `
+      },
+      {
+        badge: "Étape 04 • Voix Off & Sound Design",
+        title: "Donner du Poids au Mouvement grâce au Son",
+        desc: "Un Motion Design sans bruitages perd 50% de son impact. Utilisez ElevenLabs pour la voix off et les effets sonores (Whoosh, Pop, Clic).",
+        points: [
+          "Collez votre script français dans ElevenLabs (choisissez une voix chaleureuse).",
+          "Générez des bruitages : 'whoosh transition', 'ui button click', 'soft pop'.",
+          "Créez une musique d'ambiance sans droits d'auteur sur Suno AI."
+        ],
+        visual: `
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--amber);">
+            <span>🔊 AUDIO & SOUND DESIGN</span><span class="mono">-6 dB MIX</span>
+          </div>
+          <div style="margin:auto;width:100%;padding:12px;">
+            <div style="display:flex;align-items:flex-end;justify-content:center;gap:6px;height:110px;">
+              ${[35,70,50,95,60,85,40,90,55,75,45,80].map((h, i) => `
+                <div style="width:10px;height:${h}%;background:linear-gradient(to top,var(--primary),var(--cyan));border-radius:6px;animation:popScale ${1.2 + (i%4)*0.3}s ease-in-out infinite;"></div>
+              `).join('')}
+            </div>
+            <div style="display:flex;justify-content:space-around;margin-top:14px;font-size:0.75rem;">
+              <span style="color:#34d399;">🎙️ Voix Off</span>
+              <span style="color:#38bdf8;">💨 Whoosh / Pop</span>
+              <span style="color:#fbbf24;">🎵 Beat Suno</span>
+            </div>
+          </div>
+          <div style="font-size:0.76rem;color:#94a3b8;text-align:center;">La voix doit toujours rester bien audible au-dessus de la musique</div>
+        `
+      },
+      {
+        badge: "Étape 05 • Assemblage & Exportation",
+        title: "Finaliser dans CapCut / After Effects et Exporter",
+        desc: "Importez vos clips vidéo IA + votre voix off + vos bruitages dans CapCut (gratuit) ou After Effects. Ajoutez vos textes nets et sous-titres animés.",
+        points: [
+          "Placez les textes (titres, prix, numéro WhatsApp) dans CapCut pour qu'ils soient 100% lisibles.",
+          "Synchronisez chaque apparition de texte avec un son 'Pop' ou 'Whoosh'.",
+          "Exportez en MP4 (Codec H.264), 1080p, 30 ou 60 FPS."
+        ],
+        visual: `
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--emerald);">
+            <span>✅ EXPORT FINAL PRÊT</span><span class="mono">MP4 H.264 • 1080P</span>
+          </div>
+          <div style="margin:auto;text-align:center;">
+            <div style="width:120px;height:120px;margin:0 auto;border-radius:50%;border:4px solid var(--emerald);display:grid;place-items:center;box-shadow:0 0 30px rgba(16,185,129,0.4);">
+              <span style="font-size:2rem;color:var(--emerald);">100%</span>
+            </div>
+            <p style="margin-top:12px;font-weight:700;">Vidéo publiable sur TikTok, Instagram & LinkedIn !</p>
+          </div>
+          <div style="font-size:0.76rem;color:#94a3b8;text-align:center;">Checklist SAMVICdev validée ✓</div>
+        `
+      }
+    ];
+
+    let currentStep = 0;
+    const tabs = document.querySelectorAll('.tut-tab');
+    const textArea = document.getElementById('tut-text-area');
+    const visualArea = document.getElementById('tut-visual-area');
+    const counter = document.getElementById('step-counter');
+
+    function renderStep(index) {
+      currentStep = index;
+      const s = tutorialSteps[index];
+      tabs.forEach((t, i) => t.classList.toggle('active', i === index));
+      textArea.innerHTML = `
+        <span class="step-badge">${s.badge}</span>
+        <h3 style="font-size:1.4rem;margin-bottom:10px;">${s.title}</h3>
+        <p style="color:var(--muted);font-size:0.95rem;">${s.desc}</p>
+        <ul class="tut-checklist">
+          ${s.points.map(p => `<li>${p}</li>`).join('')}
+        </ul>
+      `;
+      visualArea.innerHTML = s.visual;
+      counter.textContent = `Étape ${index + 1} / ${tutorialSteps.length}`;
+    }
+
+    tabs.forEach(t => t.addEventListener('click', () => renderStep(Number(t.dataset.step))));
+    document.getElementById('prev-step').addEventListener('click', () => {
+      renderStep((currentStep - 1 + tutorialSteps.length) % tutorialSteps.length);
+    });
+    document.getElementById('next-step').addEventListener('click', () => {
+      renderStep((currentStep + 1) % tutorialSteps.length);
+    });
+    renderStep(0);
+
+    // 3. Générateur de Prompt Interactif (Module 3)
+    const pbInputs = ['pb-type', 'pb-subject', 'pb-style', 'pb-motion', 'pb-camera', 'pb-tool'];
+    const promptOut = document.getElementById('generated-prompt-text');
+
+    function updatePrompt() {
+      const type = document.getElementById('pb-type').value;
+      const subj = document.getElementById('pb-subject').value.trim() || 'modern minimalist brand icon';
+      const style = document.getElementById('pb-style').value;
+      const motion = document.getElementById('pb-motion').value;
+      const cam = document.getElementById('pb-camera').value;
+      const tool = document.getElementById('pb-tool').value;
+
+      promptOut.textContent =
+`[Target: ${tool} | Project: ${type}]
+High-end motion graphics animation featuring ${subj}. Visual style: ${style}. Motion: The main subject ${motion}, with silky smooth ease-out timing and subtle motion blur. Camera: ${cam}. Lighting: clean studio rim light, crisp edges, 60fps fluidity, no distorted text, 4K commercial quality.`;
+    }
+    pbInputs.forEach(id => {
+      document.getElementById(id).addEventListener('input', updatePrompt);
+      document.getElementById(id).addEventListener('change', updatePrompt);
+    });
+    updatePrompt();
+
+    // Système de copie universel + Toast
+    const toast = document.getElementById('toast');
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    }
+    document.getElementById('copy-generated').addEventListener('click', () => copyText(promptOut.textContent));
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = document.getElementById(btn.dataset.target).textContent;
+        copyText(text);
+      });
+    });
+
+    // 4. Carte Visa Virtuelle 3D (Module 5)
+    const visaCard = document.getElementById('visa-card');
+    function toggleVisaCard() { visaCard.classList.toggle('flipped'); }
+    document.getElementById('visa-card-wrap').addEventListener('click', toggleVisaCard);
+    document.getElementById('flip-card-btn').addEventListener('click', toggleVisaCard);
+
+    // 5. Calculateur FCFA -> USD (Togo)
+    const presetSub = document.getElementById('preset-sub');
+    const usdInput = document.getElementById('usd-input');
+    const rate = 615; // Taux indicatif USD -> FCFA
+
+    function updateCalc() {
+      const usd = Math.max(1, Number(usdInput.value) || 0);
+      const exact = Math.round(usd * rate);
+      const fee = Math.round(exact * 0.10);
+      const total = exact + fee;
+      const fmt = n => n.toLocaleString('fr-FR') + ' FCFA';
+      document.getElementById('res-exact').textContent = fmt(exact);
+      document.getElementById('res-fee').textContent = '+ ' + fmt(fee);
+      document.getElementById('res-total').textContent = fmt(total);
+    }
+    presetSub.addEventListener('change', () => {
+      usdInput.value = presetSub.value;
+      updateCalc();
+    });
+    usdInput.addEventListener('input', updateCalc);
+    updateCalc();
+  </script>
+</body>
+</html>
